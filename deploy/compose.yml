@@ -49,6 +49,8 @@ services:
       start_period: 60s
       retries: 6
     mem_limit: 640m
+    # 스왑 금지. 한가할 때 힙이 스왑으로 밀려나면 사람이 몰릴 때 다시 읽느라 서버 전체가 수십 초 멈췄다 (docs/LOAD-TEST.md)
+    memswap_limit: 640m
 
   worker:
     build: ../ai-worker
