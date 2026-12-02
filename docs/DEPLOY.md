@@ -51,6 +51,8 @@ sudo usermod -aG docker ubuntu && exit   # 다시 접속
 # 2. 빌드할 때 메모리가 모자라지 않게 스왑 2GB
 sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+#    스왑은 빌드용 비상금. 앱 메모리를 밀어내지 않게 swappiness를 낮춘다 (기본 60이면 부하 때 멈춘다, docs/LOAD-TEST.md)
+echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-bullbear.conf && sudo sysctl --system
 
 # 3. 코드 받기 (private 레포: GitHub 배포 키 또는 개인 토큰)
 git clone https://github.com/ricky00-dev/bull-and-bear.git && cd bull-and-bear && git checkout develop
