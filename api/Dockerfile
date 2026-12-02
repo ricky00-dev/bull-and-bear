@@ -12,6 +12,7 @@ FROM eclipse-temurin:17-jre
 RUN useradd --system --uid 1001 app
 USER app
 COPY --from=build /app.jar /app/app.jar
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
+# GC 로그는 컨테이너 안 /tmp/gc.log (멈춤 조사용, 5MB×3개에서 순환)
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError -Xlog:gc:file=/tmp/gc.log:time,uptime:filecount=3,filesize=5m"
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
